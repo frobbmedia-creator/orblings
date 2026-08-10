@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orblings — Summon Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Orblings</h1>
+      <p class="tagline">Tiny lights from the Drift</p>
+    </header>
+
+    <section class="summon-panel">
+      <button id="summonBtn" class="primary-btn">Summon an Orbling</button>
+      <p class="hint">Click to meet a new little light</p>
+    </section>
+
+    <section id="currentOrbling" class="orbling-card hidden">
+      <div class="orb-visual" id="orbVisual">
+        <div class="orb-glow"></div>
+        <div class="orb-face">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="mouth"></div>
+        </div>
+      </div>
+      <div class="orbling-info">
+        <h2 id="orbName">—</h2>
+        <div class="traits">
+          <span class="trait" id="orbElement">—</span>
+          <span class="trait" id="orbFeeling">—</span>
+        </div>
+        <p class="motion" id="orbMotion">—</p>
+        <button id="collectBtn" class="secondary-btn">Collect</button>
+      </div>
+    </section>
+
+    <section class="collection">
+      <h3>Your Collection</h3>
+      <div id="collectionGrid" class="grid"></div>
+    </section>
+  </div>
+
+  <script src="orblings-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
