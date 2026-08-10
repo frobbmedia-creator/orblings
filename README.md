@@ -4,6 +4,11 @@
 
 **Ship-ready for Hermes agent Max**
 
+> **Note (2026-08-10):** This repo is the *soft collectible* Orblings IP (glowing
+> orb beings). It is unrelated to Frobb's *satire* series of the same name
+> (pastel egg agents, `~/FROBB_FACTORY/brands/Orblings/`). Different voices,
+> different assets — do not mix them.
+
 ---
 
 ## 🚨 HANDOFF INSTRUCTIONS FOR MAX (HERMES AGENT)
