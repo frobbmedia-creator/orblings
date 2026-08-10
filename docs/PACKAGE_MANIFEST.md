@@ -46,7 +46,10 @@ This file is the single source of truth. Max should treat this as the checklist.
 | Path | Status | Purpose |
 |------|--------|---------|
 | `assets/README.md` | Complete | Naming convention + folder structure for generated media |
-| `assets/placeholders/` | Ready | Empty — Max populates with generated images/videos |
+| `assets/stills/` | ✅ 12 generated | Launch-set stills, 1024×1024 PNG (model: google/gemini-2.5-flash-image via OpenRouter; prompts locked from `prompts/imagine-image-prompts.md`) |
+| `assets/videos/` | ✅ 12 generated | 6 s seamless loops, 1080×1080 H.264 @30 fps (motion composites via `scripts/gen_loops.py`; regenerate with Grok Imagine when access lands) |
+| `assets/trait-cards/` | ✅ 12 generated | 1080×1350 (4:5) trait cards via `scripts/gen_trait_cards.py` |
+| `assets/placeholders/` | Ready | Empty — superseded by stills/videos/trait-cards |
 
 **Naming convention for Max:**  
 `orbling-[name]-[type]-[variant].ext`  
@@ -63,19 +66,22 @@ Examples:
 |------|--------|---------|
 | `scripts/generate-naming-sheet.py` | Complete | Helper to create consistent naming CSV for a batch |
 | `scripts/package-drop.sh` | Complete | Creates a clean zip of a public drop set |
+| `scripts/gen_stills.py` | ✅ Added 2026-08-09 | Batch-generates the 12 launch stills via OpenRouter image model (locked prompts + element color system) |
+| `scripts/gen_loops.py` | ✅ Added 2026-08-09 | Renders 6 s seamless looping videos from the stills (PIL frames + ffmpeg) |
+| `scripts/gen_trait_cards.py` | ✅ Added 2026-08-09 | Renders 4:5 trait cards (still + name/element/feeling/motion) |
 
 ---
 
 ## 6. Completion Checklist for Max
 
-- [ ] Read `docs/concept.md` and `docs/visual-style-guide.md`
-- [ ] Generate first 12 Orblings (images) using `prompts/batch-generation-checklist.md`
-- [ ] Generate matching 6s looping videos for the same 12
-- [ ] Place all assets into `assets/` following naming rules
-- [ ] Update this manifest with the actual filenames
-- [ ] Verify `code/` demo still works and displays the new seed data if desired
-- [ ] Prepare the first public drop package using `scripts/package-drop.sh`
-- [ ] Report status + any deviations back to package owner
+- [x] Read `docs/concept.md` and `docs/visual-style-guide.md`
+- [x] Generate first 12 Orblings (images) using `prompts/batch-generation-checklist.md` — via OpenRouter `google/gemini-2.5-flash-image` (Grok Imagine access not available; prompts kept locked)
+- [x] Generate matching 6s looping videos for the same 12 — motion composites (`scripts/gen_loops.py`); regenerate with Grok Imagine / Veo when credentials land
+- [x] Place all assets into `assets/` following naming rules (stills/, videos/, trait-cards/)
+- [x] Update this manifest with the actual filenames
+- [x] Verify `code/` demo still works and displays the new seed data (12 starters wired to real stills; serve repo root: `cd .. && python3 -m http.server 8080` then open `/code/index.html`)
+- [x] Prepare the first public drop package using `scripts/package-drop.sh` — `orblings-drop-20260809.zip` (33 MB, 52 files)
+- [x] Report status + any deviations back to package owner — see final report 2026-08-09 (deviations: stills via OpenRouter gemini-2.5-flash-image instead of Grok Imagine; loops are motion composites, regenerate when Imagine/Veo access lands)
 
 ---
 

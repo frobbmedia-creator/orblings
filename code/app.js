@@ -10,6 +10,16 @@ const card = document.getElementById("currentOrbling");
 const orbVisual = document.getElementById("orbVisual");
 const collectionGrid = document.getElementById("collectionGrid");
 
+// Repo root relative to the page URL (works when served from repo root or /code/).
+const REPO_BASE = location.pathname.replace(/(code\/)?index\.html$/, "");
+
+function orbVisualHTML(orbling, mini) {
+  if (orbling.image) {
+    return `<img class="${mini ? "mini-orb-img" : "orb-img"}" src="${REPO_BASE}${orbling.image}" alt="${orbling.name}">`;
+  }
+  return `<div class="${mini ? "mini-orb" : "orb-glow"}" style="background: radial-gradient(circle at 35% 30%, #fff8e7, ${orbling.color} ${mini ? "50" : "45"}%, ${orbling.color}cc ${mini ? "" : "80%"});"></div>`;
+}
+
 function renderCurrent(orbling) {
   current = orbling;
   document.getElementById("orbName").textContent = orbling.name;
@@ -17,9 +27,21 @@ function renderCurrent(orbling) {
   document.getElementById("orbFeeling").textContent = orbling.feeling;
   document.getElementById("orbMotion").textContent = orbling.motion;
 
-  const glow = orbVisual.querySelector(".orb-glow");
-  glow.style.background = `radial-gradient(circle at 35% 30%, #fff8e7, ${orbling.color} 45%, ${orbling.color}cc 80%)`;
-  glow.style.boxShadow = `0 0 40px ${orbling.color}88, inset 0 0 20px rgba(255,255,255,0.25)`;
+  orbVisual.innerHTML = "";
+  if (orbling.image) {
+    orbVisual.insertAdjacentHTML("beforeend", orbVisualHTML(orbling, false));
+  } else {
+    orbVisual.innerHTML = `
+      <div class="orb-glow"></div>
+      <div class="orb-face">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mouth"></div>
+      </div>`;
+    const glow = orbVisual.querySelector(".orb-glow");
+    glow.style.background = `radial-gradient(circle at 35% 30%, #fff8e7, ${orbling.color} 45%, ${orbling.color}cc 80%)`;
+    glow.style.boxShadow = `0 0 40px ${orbling.color}88, inset 0 0 20px rgba(255,255,255,0.25)`;
+  }
 
   card.classList.remove("hidden");
 }
@@ -30,7 +52,7 @@ function renderCollection() {
     const item = document.createElement("div");
     item.className = "collection-item";
     item.innerHTML = `
-      <div class="mini-orb" style="background: radial-gradient(circle at 35% 30%, #fff8e7, ${o.color} 50%, ${o.color}cc);"></div>
+      ${orbVisualHTML(o, true)}
       <div class="name">${o.name}</div>
     `;
     collectionGrid.appendChild(item);
@@ -38,10 +60,8 @@ function renderCollection() {
 }
 
 summonBtn.addEventListener("click", () => {
-  // 60% chance of a starter, 40% fully random for variety
-  const orbling = Math.random() < 0.6
-    ? STARTER_ORBLINGS[Math.floor(Math.random() * STARTER_ORBLINGS.length)]
-    : createRandomOrbling();
+  // Summon from the official first batch of 12.
+  const orbling = STARTER_ORBLINGS[Math.floor(Math.random() * STARTER_ORBLINGS.length)];
   renderCurrent(orbling);
 });
 
