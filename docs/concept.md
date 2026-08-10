@@ -45,7 +45,10 @@ Create a delightful, collectible, generative IP that lives primarily through Gro
 1. **Summon** — Users (or Max) can generate new Orblings via carefully crafted Imagine prompts.
 2. **Collect** — Each Orbling is unique and feels like it belongs to someone.
 3. **Animate** — Short looping videos give them life (6-second ideal length for Grok Imagine).
-4. **Share** — Designed for easy posting: vertical or square formats, clean backgrounds or soft dream environments.
+4. **Theme** — Every Orbling has its own real theme music matched to its element and
+   feeling (see `docs/music-direction.md`). Music is a design priority equal to the
+   visual: no clip ships without its theme. Never digital noise; never stock.
+5. **Share** — Designed for easy posting: vertical or square formats, clean backgrounds or soft dream environments.
 
 ## Out of Scope (for this package)
 - Full 3D models or game engines

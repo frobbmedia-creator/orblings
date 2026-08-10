@@ -69,6 +69,8 @@ Examples:
 | `scripts/gen_stills.py` | ✅ Added 2026-08-09 | Batch-generates the 12 launch stills via OpenRouter image model (locked prompts + element color system) |
 | `scripts/gen_loops.py` | ✅ Added 2026-08-09 | Renders 6 s seamless looping videos from the stills (PIL frames + ffmpeg) |
 | `scripts/gen_trait_cards.py` | ✅ Added 2026-08-09 | Renders 4:5 trait cards (still + name/element/feeling/motion) |
+| `scripts/gen_music.py` | ✅ Added 2026-08-10 | Generates per-Orbling theme music (ElevenLabs Music) and mixes it under each loop → `assets/videos-music/`. Blocked on music_generation permission toggle (see `docs/music-direction.md`) |
+| `docs/music-direction.md` | ✅ Added 2026-08-10 | Music as design priority: hard rules + per-Orbling theme table |
 
 ---
 
